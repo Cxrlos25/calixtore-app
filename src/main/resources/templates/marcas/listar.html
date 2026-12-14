@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marcas</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1>Marcas</h1>
+    <div class="actions"><a class="btn" th:href="@{/marcas/nuevo}">Nueva marca</a></div>
+    <table><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody><tr th:each="marca : ${marcas}">
+        <td th:text="${marca.id}"></td><td th:text="${marca.nombre}"></td>
+        <td th:text="${marca.descripcion}"></td>
+        <td th:text="${marca.estado ? 'Activo' : 'Inactivo'}"></td>
+        <td><a class="btn secondary" th:href="@{/marcas/{id}(id=${marca.id})}">Ver</a></td>
+    </tr></tbody></table>
+</main>
+</body>
+</html>

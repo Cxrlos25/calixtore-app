@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('inventario')}"></div>
+<main class="page">
+<h1>Movimientos de inventario</h1>
+<div class="actions"><a class="btn" th:href="@{/inventario/nuevo}">Nuevo movimiento</a></div>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Figura</th><th>Tipo</th><th>Cantidad</th><th>Fecha</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="movimiento : ${movimientos}">
+        <td th:text="${movimiento.id}"></td>
+        <td th:text="${movimiento.figura}"></td>
+        <td th:text="${movimiento.tipoMovimiento}"></td>
+        <td th:text="${movimiento.cantidad}"></td>
+        <td th:text="${movimiento.fecha}"></td>
+        <td><a class="btn secondary" th:href="@{/inventario/{id}(id=${movimiento.id})}">Ver</a></td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

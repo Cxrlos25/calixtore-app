@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar(activePage)" class="navbar">
+    <a class="brand" th:href="@{/}">Calixtore</a>
+    <button class="menu-toggle" type="button"
+            aria-label="Abrir menú"
+            onclick="document.querySelector('.navbar-links').classList.toggle('open')">
+        ☰
+    </button>
+    <div class="navbar-links">
+        <a th:href="@{/}"
+           th:classappend="${activePage == 'inicio'} ? 'active' : ''">Inicio</a>
+        <div class="catalog-dropdown"
+             sec:authorize="hasAnyRole('ADMIN','VENDEDOR','ALMACEN')">
+            <button type="button"
+                    th:classappend="${activePage == 'catalogos'} ? 'active' : ''">
+                Catálogos ▾
+            </button>
+            <div class="catalog-dropdown-menu">
+                <a th:href="@{/figuras}">Figuras</a>
+                <a th:href="@{/formatos/listar}"
+                   sec:authorize="hasAnyRole('ADMIN','ALMACEN')">Formatos</a>
+                <a th:href="@{/franquicias/listar}"
+                   sec:authorize="hasAnyRole('ADMIN','ALMACEN')">Franquicias</a>
+                <a th:href="@{/marcas/listar}"
+                   sec:authorize="hasAnyRole('ADMIN','ALMACEN')">Marcas</a>
+                <a th:href="@{/lineas/listar}"
+                   sec:authorize="hasAnyRole('ADMIN','ALMACEN')">Líneas</a>
+            </div>
+        </div>
+        <a th:href="@{/clientes/listar}"
+           th:classappend="${activePage == 'clientes'} ? 'active' : ''"
+           sec:authorize="hasAnyRole('ADMIN','VENDEDOR')">Clientes</a>
+        <a th:href="@{/inventario/listar}"
+           th:classappend="${activePage == 'inventario'} ? 'active' : ''"
+           sec:authorize="hasAnyRole('ADMIN','ALMACEN')">Inventario</a>
+        <a th:href="@{/ventas/listar}"
+           th:classappend="${activePage == 'ventas'} ? 'active' : ''"
+           sec:authorize="hasAnyRole('ADMIN','VENDEDOR')">Ventas</a>
+        <a th:href="@{/usuarios/listar}"
+           th:classappend="${activePage == 'usuarios'} ? 'active' : ''"
+           sec:authorize="hasRole('ADMIN')">Usuarios</a>
+        <a th:href="@{/roles/listar}"
+           th:classappend="${activePage == 'roles'} ? 'active' : ''"
+           sec:authorize="hasRole('ADMIN')">Roles</a>
+    </div>
+    <div class="navbar-user" sec:authorize="isAuthenticated()">
+        <span sec:authentication="name">Usuario</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+    <a class="login-link" th:href="@{/login}"
+       sec:authorize="!isAuthenticated()">Iniciar sesión</a>
+</nav>
+</body>
+</html>

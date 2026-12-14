@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movimiento de inventario</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('inventario')}"></div>
+<main class="page">
+    <h1>Registrar movimiento</h1>
+    <form th:action="@{/inventario}" method="post" th:object="${form}">
+        <div class="form-grid">
+            <div><label>Figura</label><select th:field="*{idFigura}">
+                <option value="">Seleccione</option>
+                <option th:each="f : ${figuras}" th:value="${f.id}" th:text="${f.nombre}"></option>
+            </select><span class="error" th:errors="*{idFigura}"></span></div>
+            <div><label>Usuario</label><select th:field="*{idUsuario}">
+                <option value="">Seleccione</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombreUsuario}"></option>
+            </select><span class="error" th:errors="*{idUsuario}"></span></div>
+            <div><label>Tipo</label><select th:field="*{tipoMovimiento}">
+                <option value="">Seleccione</option>
+                <option th:each="tipo : ${T(pe.com.calixtore.entity.TipoMovimiento).values()}"
+                        th:value="${tipo}" th:text="${tipo}"></option>
+            </select><span class="error" th:errors="*{tipoMovimiento}"></span></div>
+            <div><label>Cantidad / stock objetivo</label><input type="number" th:field="*{cantidad}">
+                <span class="error" th:errors="*{cantidad}"></span></div>
+            <div><label>Observación</label><textarea th:field="*{observacion}"></textarea></div>
+        </div>
+        <p><b>AJUSTE:</b> la cantidad representa el stock objetivo. Para INGRESO/SALIDA debe ser mayor que cero.</p>
+        <div class="actions"><button class="btn" type="submit">Registrar</button>
+            <a class="btn secondary" th:href="@{/inventario/listar}">Cancelar</a></div>
+    </form>
+</main>
+</body>
+</html>

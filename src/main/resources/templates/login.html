@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión - Calixtore</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="login-page">
+<div th:replace="~{fragments/navbar :: navbar('inicio')}"></div>
+<main class="login-shell">
+    <section class="login-identity">
+        <p class="eyebrow">Coleccionables originales</p>
+        <h1>Calixtore</h1>
+        <p>Control centralizado de ventas, catálogo e inventario para tu tienda.</p>
+        <div class="identity-orbit" aria-hidden="true">
+            <span>C</span>
+        </div>
+    </section>
+    <section class="login-card">
+        <div>
+            <p class="eyebrow">Acceso al sistema</p>
+            <h2>Bienvenido de nuevo</h2>
+            <p>Ingresa tus credenciales para continuar.</p>
+        </div>
+        <div th:if="${param.error}" class="alert error" role="alert">
+            Usuario o contraseña incorrectos.
+        </div>
+        <div th:if="${param.logout}" class="alert success" role="status">
+            Sesión cerrada correctamente.
+        </div>
+        <form th:action="@{/login}" method="post">
+            <input type="hidden"
+                   th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+            <div class="field">
+                <label for="username">Usuario</label>
+                <input id="username" name="username" autocomplete="username"
+                       placeholder="Tu nombre de usuario" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <input id="password" name="password" type="password"
+                       autocomplete="current-password"
+                       placeholder="Tu contraseña" required>
+            </div>
+            <button class="login-submit" type="submit">Ingresar al sistema</button>
+        </form>
+        <p class="login-footnote">Acceso restringido al personal autorizado.</p>
+    </section>
+</main>
+</body>
+</html>

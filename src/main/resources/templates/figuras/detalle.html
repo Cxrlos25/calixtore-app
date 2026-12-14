@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle figura</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogo')}"></div>
+<main class="page">
+    <h1 th:text="${figura.nombre}"></h1>
+    <p><b>Franquicia:</b> <span th:text="${figura.franquicia}"></span></p>
+    <p><b>Formato:</b> <span th:text="${figura.formato}"></span></p>
+    <p><b>Línea:</b> <span th:text="${figura.linea}"></span></p>
+    <p><b>Marca:</b> <span th:text="${figura.marca}"></span></p>
+    <p><b>Personaje:</b> <span th:text="${figura.personaje}"></span></p>
+    <p><b>Escala:</b> <span th:text="${figura.escala}"></span></p>
+    <p><b>Precio:</b> <span th:text="${figura.precio}"></span></p>
+    <p><b>Stock:</b> <span th:text="${figura.stockActual}"></span></p>
+    <p><b>Versión:</b> <span th:text="${figura.version}"></span></p>
+    <div class="actions">
+        <a class="btn" th:href="@{/figuras/{id}/editar(id=${figura.id})}">Editar</a>
+        <form th:action="@{/figuras/{id}/estado(id=${figura.id})}" method="post">
+            <input type="hidden" name="activo" th:value="${!figura.estado}">
+            <button class="btn secondary" type="submit"
+                    th:text="${figura.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+        </form>
+        <div th:replace="~{fragments/detail-actions :: back}"></div>
+    </div>
+</main>
+</body>
+</html>

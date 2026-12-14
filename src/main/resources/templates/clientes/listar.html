@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('clientes')}"></div>
+<main class="page">
+    <h1>Clientes</h1><div class="actions"><a class="btn" th:href="@{/clientes/nuevo}">Nuevo cliente</a></div>
+    <table><thead><tr><th>ID</th><th>Nombres</th><th>Documento</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody><tr th:each="cliente : ${clientes}">
+        <td th:text="${cliente.id}"></td><td th:text="${cliente.nombres + ' ' + cliente.apellidos}"></td>
+        <td th:text="${cliente.documentoIdentidad}"></td><td th:text="${cliente.correo}"></td>
+        <td th:text="${cliente.estado ? 'Activo' : 'Inactivo'}"></td>
+        <td><a class="btn secondary" th:href="@{/clientes/{id}(id=${cliente.id})}">Ver</a></td>
+    </tr></tbody></table>
+</main>
+</body>
+</html>

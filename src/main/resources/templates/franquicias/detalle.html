@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle franquicia</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1 th:text="${franquicia.nombre}"></h1>
+    <p><b>Formato:</b> <span th:text="${franquicia.formato}"></span></p>
+    <p><b>Descripción:</b> <span th:text="${franquicia.descripcion}"></span></p>
+    <div class="actions"><a class="btn" th:href="@{/franquicias/{id}/editar(id=${franquicia.id})}">Editar</a>
+        <form th:action="@{/franquicias/{id}/estado(id=${franquicia.id})}" method="post">
+            <input type="hidden" name="activo" th:value="${!franquicia.estado}">
+            <button class="btn secondary" type="submit"
+                    th:text="${franquicia.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+        </form>
+        <div th:replace="~{fragments/detail-actions :: back}"></div>
+    </div>
+</main>
+</body>
+</html>

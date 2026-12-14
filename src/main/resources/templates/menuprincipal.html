@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menú principal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('inicio')}"></div>
+<main class="page">
+    <h1>Menú principal</h1>
+    <div class="actions">
+        <a class="btn" th:href="@{/catalogo/listar}">Catálogo</a>
+        <a class="btn" th:href="@{/inventario/listar}">Inventario</a>
+        <a class="btn" th:href="@{/ventas/listar}">Ventas</a>
+    </div>
+</main>
+</body>
+</html>

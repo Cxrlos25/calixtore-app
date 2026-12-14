@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle movimiento</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('inventario')}"></div>
+<main class="page">
+    <h1>Movimiento <span th:text="${movimiento.id}"></span></h1>
+    <p><b>Figura:</b> <span th:text="${movimiento.figura}"></span></p>
+    <p><b>Usuario:</b> <span th:text="${movimiento.usuario}"></span></p>
+    <p><b>Tipo:</b> <span th:text="${movimiento.tipoMovimiento}"></span></p>
+    <p><b>Cantidad:</b> <span th:text="${movimiento.cantidad}"></span></p>
+    <p><b>Observación:</b> <span th:text="${movimiento.observacion}"></span></p>
+    <p><b>Fecha:</b> <span th:text="${movimiento.fecha}"></span></p>
+    <div class="actions">
+        <div th:replace="~{fragments/detail-actions :: back}"></div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Franquicias</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1>Franquicias</h1>
+    <div class="actions"><a class="btn" th:href="@{/franquicias/nuevo}">Nueva franquicia</a></div>
+    <table><thead><tr><th>ID</th><th>Nombre</th><th>Formato</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody><tr th:each="franquicia : ${franquicias}">
+        <td th:text="${franquicia.id}"></td><td th:text="${franquicia.nombre}"></td>
+        <td th:text="${franquicia.formato}"></td>
+        <td th:text="${franquicia.estado ? 'Activo' : 'Inactivo'}"></td>
+        <td><a class="btn secondary" th:href="@{/franquicias/{id}(id=${franquicia.id})}">Ver</a></td>
+    </tr></tbody></table>
+</main>
+</body>
+</html>

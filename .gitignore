@@ -1,0 +1,25 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+src/main/resources/application.properties
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+*.classpath
+*.project
+*.settings/
+
+# Archivos temporales
+*.tmp
+*.swp
+*~

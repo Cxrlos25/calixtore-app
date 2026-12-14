@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle venta</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('ventas')}"></div>
+<main class="page">
+    <h1>Venta <span th:text="${venta.id}"></span></h1>
+    <p><b>Cliente:</b> <span th:text="${venta.cliente}"></span></p>
+    <p><b>Usuario:</b> <span th:text="${venta.usuario}"></span></p>
+    <p><b>Método:</b> <span th:text="${venta.metodoPago}"></span></p>
+    <p><b>Subtotal:</b> <span th:text="${venta.subtotal}"></span></p>
+    <p><b>Descuento:</b> <span th:text="${venta.descuento}"></span></p>
+    <p><b>Total:</b> <span th:text="${venta.total}"></span></p>
+    <h2>Detalles</h2>
+    <table><thead><tr><th>Figura</th><th>Cantidad</th><th>Precio</th><th>Descuento</th><th>Subtotal</th></tr></thead>
+    <tbody><tr th:each="detalle : ${venta.detalles}">
+        <td th:text="${detalle.figura}"></td><td th:text="${detalle.cantidad}"></td>
+        <td th:text="${detalle.precioUnitario}"></td><td th:text="${detalle.descuento}"></td>
+        <td th:text="${detalle.subtotal}"></td>
+    </tr></tbody></table>
+    <div class="actions">
+        <form th:action="@{/ventas/{id}/estado(id=${venta.id})}" method="post">
+            <button class="btn secondary" type="submit" th:if="${venta.estado}">Anular venta</button>
+        </form>
+        <div th:replace="~{fragments/detail-actions :: back}"></div>
+    </div>
+</main>
+</body>
+</html>

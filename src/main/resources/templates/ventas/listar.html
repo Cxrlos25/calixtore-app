@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ventas</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('ventas')}"></div>
+<main class="page">
+<h1>Ventas</h1>
+<div class="actions"><a class="btn" th:href="@{/ventas/nuevo}">Nueva venta</a></div>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Cliente</th><th>Fecha</th><th>Subtotal</th><th>Descuento</th><th>Total</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="venta : ${ventas}">
+        <td th:text="${venta.id}"></td>
+        <td th:text="${venta.cliente}"></td>
+        <td th:text="${venta.fecha}"></td>
+        <td th:text="${venta.subtotal}"></td>
+        <td th:text="${venta.descuento}"></td>
+        <td th:text="${venta.total}"></td>
+        <td><a class="btn secondary" th:href="@{/ventas/{id}(id=${venta.id})}">Ver</a></td>
+    </tr>
+    </tbody>
+</table>
+</main>
+</body>
+</html>

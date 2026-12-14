@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Figura</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogo')}"></div>
+<main class="page">
+    <h1 th:text="${idFigura == null ? 'Nueva figura' : 'Editar figura'}"></h1>
+    <form th:action="${idFigura == null} ? @{/figuras} : @{/figuras/{id}(id=${idFigura})}"
+          method="post" th:object="${form}">
+        <div class="form-grid">
+            <div><label>Franquicia</label><select th:field="*{idFranquicia}">
+                <option value="">Seleccione</option>
+                <option th:each="f : ${franquicias}" th:value="${f.id}" th:text="${f.nombre}"></option>
+            </select><span class="error" th:errors="*{idFranquicia}"></span></div>
+            <div><label>Línea</label><select th:field="*{idLinea}">
+                <option value="">Seleccione</option>
+                <option th:each="l : ${lineas}" th:value="${l.id}" th:text="${l.nombre}"></option>
+            </select><span class="error" th:errors="*{idLinea}"></span></div>
+            <div><label>Nombre</label><input th:field="*{nombre}"><span class="error" th:errors="*{nombre}"></span></div>
+            <div><label>Personaje</label><input th:field="*{personaje}"><span class="error" th:errors="*{personaje}"></span></div>
+            <div><label>Escala</label><input th:field="*{escala}"><span class="error" th:errors="*{escala}"></span></div>
+            <div><label>Precio</label><input type="number" step="0.01" th:field="*{precio}"><span class="error" th:errors="*{precio}"></span></div>
+            <div><label>Stock inicial</label><input type="number" th:field="*{stockActual}"><span class="error" th:errors="*{stockActual}"></span></div>
+            <div><label>Imagen URL</label><input th:field="*{imagenUrl}"></div>
+            <div><label>Estado</label><select th:field="*{estado}">
+                <option th:value="true">Activo</option><option th:value="false">Inactivo</option>
+            </select></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Guardar</button>
+            <a class="btn secondary" th:href="@{/figuras}">Cancelar</a></div>
+    </form>
+</main>
+</body>
+</html>

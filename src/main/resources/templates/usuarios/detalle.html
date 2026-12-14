@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle usuario</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('usuarios')}"></div>
+<main class="page">
+    <h1 th:text="${usuario.nombreUsuario}"></h1>
+    <p><b>Nombre:</b> <span th:text="${usuario.nombreCompleto}"></span></p>
+    <p><b>Correo:</b> <span th:text="${usuario.correo}"></span></p>
+    <p><b>Rol:</b> <span th:text="${usuario.rol}"></span></p>
+    <div class="actions"><a class="btn" th:href="@{/usuarios/{id}/editar(id=${usuario.id})}">Editar</a>
+        <form th:action="@{/usuarios/{id}/estado(id=${usuario.id})}" method="post">
+            <input type="hidden" name="activo" th:value="${!usuario.estado}">
+            <button class="btn secondary" type="submit"
+                    th:text="${usuario.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+        </form>
+        <div th:replace="~{fragments/detail-actions :: back}"></div>
+    </div>
+</main>
+</body>
+</html>

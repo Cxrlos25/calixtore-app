@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar venta</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('ventas')}"></div>
+<main class="page">
+    <h1>Registrar venta</h1>
+    <form th:action="@{/ventas}" method="post" th:object="${form}">
+        <div class="form-grid">
+            <div><label>Cliente</label><select th:field="*{idCliente}">
+                <option value="">Seleccione</option>
+                <option th:each="c : ${clientes}" th:value="${c.id}"
+                        th:text="${c.nombres + ' ' + c.apellidos}"></option>
+            </select><span class="error" th:errors="*{idCliente}"></span></div>
+            <div><label>Usuario</label><select th:field="*{idUsuario}">
+                <option value="">Seleccione</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nombreUsuario}"></option>
+            </select><span class="error" th:errors="*{idUsuario}"></span></div>
+            <div><label>Método de pago</label><select th:field="*{idMetodoPago}">
+                <option value="">Seleccione</option>
+                <option th:each="m : ${metodosPago}" th:value="${m.id}" th:text="${m.nombre}"></option>
+            </select><span class="error" th:errors="*{idMetodoPago}"></span></div>
+            <div><label>Descuento general</label><input type="number" step="0.01" th:field="*{descuento}">
+                <span class="error" th:errors="*{descuento}"></span></div>
+        </div>
+        <h2>Detalles</h2>
+        <div id="items">
+            <div class="item-row form-grid" th:each="item, stat : *{items}">
+                <div><label>Figura</label><select th:field="*{items[__${stat.index}__].idFigura}">
+                    <option value="">Seleccione</option>
+                    <option th:each="f : ${figuras}" th:value="${f.id}" th:text="${f.nombre}"></option>
+                </select></div>
+                <div><label>Cantidad</label><input type="number"
+                    th:field="*{items[__${stat.index}__].cantidad}"></div>
+                <div><label>Descuento</label><input type="number" step="0.01"
+                    th:field="*{items[__${stat.index}__].descuento}"></div>
+            </div>
+        </div>
+        <button class="btn secondary" type="button" onclick="agregarDetalle()">Agregar detalle</button>
+        <div class="actions"><button class="btn" type="submit">Registrar venta</button>
+            <a class="btn secondary" th:href="@{/ventas/listar}">Cancelar</a></div>
+    </form>
+</main>
+<script>
+function agregarDetalle() {
+    const items = document.getElementById('items');
+    const rows = items.querySelectorAll('.item-row');
+    const clone = rows[0].cloneNode(true);
+    const index = rows.length;
+    clone.querySelectorAll('[name]').forEach(el => {
+        el.name = el.name.replace(/items\\[\\d+\\]/, 'items[' + index + ']');
+        el.value = '';
+    });
+    items.appendChild(clone);
+}
+</script>
+</body>
+</html>

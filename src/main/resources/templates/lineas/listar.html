@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Líneas</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1>Líneas</h1>
+    <div class="actions"><a class="btn" th:href="@{/lineas/nuevo}">Nueva línea</a></div>
+    <table><thead><tr><th>ID</th><th>Nombre</th><th>Marca</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody><tr th:each="linea : ${lineas}">
+        <td th:text="${linea.id}"></td><td th:text="${linea.nombre}"></td>
+        <td th:text="${linea.marca}"></td>
+        <td th:text="${linea.estado ? 'Activo' : 'Inactivo'}"></td>
+        <td><a class="btn secondary" th:href="@{/lineas/{id}(id=${linea.id})}">Ver</a></td>
+    </tr></tbody></table>
+</main>
+</body>
+</html>

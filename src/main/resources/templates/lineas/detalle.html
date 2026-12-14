@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle línea</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1 th:text="${linea.nombre}"></h1>
+    <p><b>Marca:</b> <span th:text="${linea.marca}"></span></p>
+    <p><b>Descripción:</b> <span th:text="${linea.descripcion}"></span></p>
+    <div class="actions"><a class="btn" th:href="@{/lineas/{id}/editar(id=${linea.id})}">Editar</a>
+        <form th:action="@{/lineas/{id}/estado(id=${linea.id})}" method="post">
+            <input type="hidden" name="activo" th:value="${!linea.estado}">
+            <button class="btn secondary" type="submit"
+                    th:text="${linea.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+        </form>
+        <div th:replace="~{fragments/detail-actions :: back}"></div>
+    </div>
+</main>
+</body>
+</html>

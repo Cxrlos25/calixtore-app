@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formatos</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1>Formatos</h1>
+    <div class="actions"><a class="btn" th:href="@{/formatos/nuevo}">Nuevo formato</a></div>
+    <table><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody><tr th:each="formato : ${formatos}">
+        <td th:text="${formato.id}"></td><td th:text="${formato.nombre}"></td>
+        <td th:text="${formato.descripcion}"></td>
+        <td th:text="${formato.estado ? 'Activo' : 'Inactivo'}"></td>
+        <td><a class="btn secondary" th:href="@{/formatos/{id}(id=${formato.id})}">Ver</a></td>
+    </tr></tbody></table>
+</main>
+</body>
+</html>

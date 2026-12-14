@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuario</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('usuarios')}"></div>
+<main class="page">
+    <h1 th:text="${idUsuario == null ? 'Nuevo usuario' : 'Editar usuario'}"></h1>
+    <form th:action="${idUsuario == null} ? @{/usuarios} : @{/usuarios/{id}(id=${idUsuario})}"
+          method="post" th:object="${form}">
+        <div class="form-grid">
+            <div><label>Rol</label><select th:field="*{idRol}">
+                <option value="">Seleccione</option>
+                <option th:each="rol : ${roles}" th:value="${rol.id}" th:text="${rol.nombre}"></option>
+            </select><span class="error" th:errors="*{idRol}"></span></div>
+            <div><label>Usuario</label><input th:field="*{nombreUsuario}">
+                <span class="error" th:errors="*{nombreUsuario}"></span></div>
+            <div><label>Contraseña</label><input type="password" th:field="*{clave}">
+                <span class="error" th:errors="*{clave}"></span></div>
+            <div><label>Nombre completo</label><input th:field="*{nombreCompleto}">
+                <span class="error" th:errors="*{nombreCompleto}"></span></div>
+            <div><label>Correo</label><input type="email" th:field="*{correo}">
+                <span class="error" th:errors="*{correo}"></span></div>
+            <div><label>Estado</label><select th:field="*{estado}">
+                <option th:value="true">Activo</option><option th:value="false">Inactivo</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Guardar</button>
+            <a class="btn secondary" th:href="@{/usuarios/listar}">Cancelar</a></div>
+    </form>
+</main>
+</body>
+</html>

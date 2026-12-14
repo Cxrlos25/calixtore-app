@@ -1,0 +1,19 @@
+#Crear una copia de este archivo y renombrarlo a application.properties, luego modificar
+#los valores de conexion a la base de datos y otros parametros segun sea necesario.
+
+# Nombre de la aplicacion
+spring.application.name=calixtore-app
+
+# Puerto y contexto
+server.port=8089
+server.servlet.context-path=/calixtoreapp
+
+# Conexion MySQL / Amazon RDS
+spring.datasource.url=jdbc:mysql://localhost:3306/calixtore_db
+spring.datasource.username=TU_USUARIO
+spring.datasource.password=TU_CLAVE
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false

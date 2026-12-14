@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Franquicia</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
+<main class="page">
+    <h1 th:text="${idFranquicia == null ? 'Nueva franquicia' : 'Editar franquicia'}"></h1>
+    <form th:action="${idFranquicia == null} ? @{/franquicias} : @{/franquicias/{id}(id=${idFranquicia})}"
+          method="post" th:object="${form}">
+        <div class="form-grid">
+            <div><label>Formato activo</label><select th:field="*{idFormato}">
+                <option value="">Seleccione</option>
+                <option th:each="f : ${formatos}" th:value="${f.id}" th:text="${f.nombre}"></option>
+            </select><span class="error" th:errors="*{idFormato}"></span></div>
+            <div><label>Nombre</label><input th:field="*{nombre}">
+                <span class="error" th:errors="*{nombre}"></span></div>
+            <div><label>Descripción</label><textarea th:field="*{descripcion}"></textarea></div>
+            <div><label>Estado</label><select th:field="*{estado}">
+                <option th:value="true">Activo</option><option th:value="false">Inactivo</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Guardar</button>
+            <a class="btn secondary" th:href="@{/franquicias/listar}">Cancelar</a></div>
+    </form>
+</main>
+</body>
+</html>

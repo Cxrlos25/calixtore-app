@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roles</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('roles')}"></div>
+<main class="page">
+    <h1>Roles</h1><div class="actions"><a class="btn" th:href="@{/roles/nuevo}">Nuevo rol</a></div>
+    <table><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody><tr th:each="rol : ${roles}">
+        <td th:text="${rol.id}"></td><td th:text="${rol.nombre}"></td>
+        <td th:text="${rol.descripcion}"></td><td th:text="${rol.estado ? 'Activo' : 'Inactivo'}"></td>
+        <td><a class="btn secondary" th:href="@{/roles/{id}(id=${rol.id})}">Ver</a></td>
+    </tr></tbody></table>
+</main>
+</body>
+</html>

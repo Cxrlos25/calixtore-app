@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Calixtore</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar('inicio')}"></div>
+<main class="page dashboard">
+    <section class="dashboard-heading">
+        <div>
+            <p class="eyebrow">Panel de operaciones</p>
+            <h1>Bienvenido a Calixtore</h1>
+            <p>Resumen actual del catálogo, stock, ventas e inventario.</p>
+        </div>
+        <div class="quick-actions">
+            <a class="btn" th:href="@{/ventas/nuevo}">Registrar venta</a>
+            <a class="btn secondary" th:href="@{/inventario/nuevo}">Nuevo movimiento</a>
+            <a class="btn secondary" th:href="@{/figuras/nuevo}">Nueva figura</a>
+        </div>
+    </section>
+
+    <section class="kpi-grid">
+        <article class="kpi-card">
+            <span>Figuras activas</span>
+            <strong th:text="${dashboard.kpis.figurasActivas}"></strong>
+            <small>Productos visibles en catálogo</small>
+        </article>
+        <article class="kpi-card">
+            <span>Unidades en stock</span>
+            <strong th:text="${dashboard.kpis.unidadesStock}"></strong>
+            <small>Inventario disponible</small>
+        </article>
+        <article class="kpi-card warning">
+            <span>Stock bajo</span>
+            <strong th:text="${dashboard.kpis.figurasStockBajo}"></strong>
+            <small>Figuras con stock ≤ 3</small>
+        </article>
+        <article class="kpi-card">
+            <span>Ventas hoy</span>
+            <strong th:text="${dashboard.kpis.ventasDia}"></strong>
+            <small>Ventas activas del día</small>
+        </article>
+        <article class="kpi-card">
+            <span>Ingresos acumulados</span>
+            <strong th:text="${dashboard.kpis.ingresosTotales}"></strong>
+            <small>Solo ventas activas</small>
+        </article>
+        <article class="kpi-card">
+            <span>Clientes activos</span>
+            <strong th:text="${dashboard.kpis.clientesActivos}"></strong>
+            <small>Clientes habilitados</small>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel">
+            <div class="panel-heading">
+                <h2>Alertas de stock bajo</h2>
+                <a th:href="@{/figuras}">Ver catálogo</a>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Figura</th><th>Franquicia</th><th>Línea</th><th>Stock</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:if="${dashboard.figurasCriticas.isEmpty()}">
+                        <td colspan="5">No hay figuras con stock bajo.</td>
+                    </tr>
+                    <tr th:each="figura : ${dashboard.figurasCriticas}">
+                        <td th:text="${figura.nombre}"></td>
+                        <td th:text="${figura.franquicia}"></td>
+                        <td th:text="${figura.linea}"></td>
+                        <td><span class="stock-badge" th:text="${figura.stockActual}"></span></td>
+                        <td><a class="btn secondary"
+                               th:href="@{/inventario/nuevo(figuraId=${figura.id})}">Registrar ingreso</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <h2>Últimas ventas</h2>
+                <a th:href="@{/ventas/listar}">Ver todas</a>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Fecha</th><th>Cliente</th><th>Método</th><th>Total</th><th>Vendedor</th></tr></thead>
+                    <tbody>
+                    <tr th:if="${dashboard.ultimasVentas.isEmpty()}">
+                        <td colspan="5">No hay ventas registradas.</td>
+                    </tr>
+                    <tr th:each="venta : ${dashboard.ultimasVentas}">
+                        <td th:text="${#temporals.format(venta.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${venta.cliente}"></td>
+                        <td th:text="${venta.metodoPago}"></td>
+                        <td th:text="${venta.total}"></td>
+                        <td th:text="${venta.vendedor}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="panel panel-wide">
+            <div class="panel-heading">
+                <h2>Últimos movimientos</h2>
+                <a th:href="@{/inventario/listar}">Ver todos</a>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Fecha</th><th>Figura</th><th>Tipo</th><th>Cantidad</th><th>Usuario</th></tr></thead>
+                    <tbody>
+                    <tr th:if="${dashboard.ultimosMovimientos.isEmpty()}">
+                        <td colspan="5">No hay movimientos registrados.</td>
+                    </tr>
+                    <tr th:each="movimiento : ${dashboard.ultimosMovimientos}">
+                        <td th:text="${#temporals.format(movimiento.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${movimiento.figura}"></td>
+                        <td><span class="movement-badge"
+                                  th:text="${movimiento.tipoMovimiento}"></span></td>
+                        <td th:text="${movimiento.cantidad}"></td>
+                        <td th:text="${movimiento.usuario}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>
