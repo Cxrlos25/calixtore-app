@@ -8,6 +8,8 @@ public interface LineaService {
 
     List<LineaDto.Response> findAll();
 
+    List<LineaDto.Response> findAllIncludingInactive();
+
     LineaDto.Response findById(Integer id);
 
     LineaDto.Response create(LineaDto.Request request);

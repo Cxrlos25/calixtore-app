@@ -8,6 +8,8 @@ public interface UsuarioService {
 
     List<UsuarioDto.Response> findAll();
 
+    List<UsuarioDto.Response> findAllIncludingInactive();
+
     UsuarioDto.Response findById(Integer id);
 
     UsuarioDto.Response create(UsuarioDto.Request request);

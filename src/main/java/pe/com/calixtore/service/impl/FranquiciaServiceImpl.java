@@ -41,6 +41,14 @@ public class FranquiciaServiceImpl implements FranquiciaService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<FranquiciaDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(CatalogoMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public FranquiciaDto.Response findById(Integer id) {
         return CatalogoMapper.toResponse(findEntity(id));
     }

@@ -39,6 +39,14 @@ public class FranquiciaController {
         return "franquicias/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("franquicias", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "catalogos");
+        return "franquicias/listar";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("form", new FranquiciaForm());
@@ -96,13 +104,16 @@ public class FranquiciaController {
     @PostMapping("/{id}/estado")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/franquicias/" + id;
+        return desdeHabilitar
+            ? "redirect:/franquicias/habilitar"
+            : "redirect:/franquicias/" + id;
     }
 
     private void cargarFormatos(Model model) {

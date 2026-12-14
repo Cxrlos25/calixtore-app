@@ -8,6 +8,8 @@ public interface ClienteService {
 
     List<ClienteDto.Response> findAll();
 
+    List<ClienteDto.Response> findAllIncludingInactive();
+
     ClienteDto.Response findById(Integer id);
 
     ClienteDto.Response create(ClienteDto.Request request);

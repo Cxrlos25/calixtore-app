@@ -8,6 +8,8 @@ public interface RolService {
 
     List<RolDto.Response> findAll();
 
+    List<RolDto.Response> findAllIncludingInactive();
+
     RolDto.Response findById(Integer id);
 
     RolDto.Response create(RolDto.Request request);

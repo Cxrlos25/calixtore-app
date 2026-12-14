@@ -40,6 +40,14 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<UsuarioDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(UsuarioMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public UsuarioDto.Response findById(Integer id) {
         return UsuarioMapper.toResponse(findEntity(id));
     }

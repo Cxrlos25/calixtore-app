@@ -8,6 +8,8 @@ public interface FiguraService {
 
     List<FiguraDto.Response> findAll();
 
+    List<FiguraDto.Response> findAllIncludingInactive();
+
     FiguraDto.Response findById(Integer id);
 
     FiguraDto.Response create(FiguraDto.Request request);

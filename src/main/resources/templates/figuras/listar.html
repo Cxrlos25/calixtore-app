@@ -12,6 +12,8 @@
     <h1>Figuras</h1>
     <div class="actions">
         <a class="btn" th:href="@{/figuras/nuevo}">Nueva figura</a>
+        <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/figuras/habilitar}">Gestionar estados</a>
+        <a class="btn secondary" th:if="${gestionEstado}" th:href="@{/figuras}">Volver al listado</a>
     </div>
     <table>
         <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -22,7 +24,15 @@
             <td th:text="${figura.precio}"></td>
             <td th:text="${figura.stockActual}"></td>
             <td th:text="${figura.estado ? 'Activo' : 'Inactivo'}"></td>
-            <td><a class="btn secondary" th:href="@{/figuras/{id}(id=${figura.id})}">Ver</a></td>
+            <td>
+                <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/figuras/{id}(id=${figura.id})}">Ver</a>
+                <form th:if="${gestionEstado}" th:action="@{/figuras/{id}/estado(id=${figura.id})}" method="post">
+                    <input type="hidden" name="activo" th:value="${!figura.estado}">
+                    <input type="hidden" name="desdeHabilitar" value="true">
+                    <button class="btn secondary" type="submit"
+                            th:text="${figura.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

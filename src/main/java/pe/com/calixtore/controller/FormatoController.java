@@ -34,6 +34,14 @@ public class FormatoController {
         return "formatos/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("formatos", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "catalogos");
+        return "formatos/listar";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("form", new FormatoForm());
@@ -87,13 +95,16 @@ public class FormatoController {
     @PostMapping("/{id}/estado")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/formatos/" + id;
+        return desdeHabilitar
+            ? "redirect:/formatos/habilitar"
+            : "redirect:/formatos/" + id;
     }
 
     private FormatoDto.Request toRequest(FormatoForm form) {

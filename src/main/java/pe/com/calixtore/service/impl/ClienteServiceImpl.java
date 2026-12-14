@@ -31,6 +31,14 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<ClienteDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(ClienteMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public ClienteDto.Response findById(Integer id) {
         return ClienteMapper.toResponse(findEntity(id));
     }

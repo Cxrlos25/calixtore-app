@@ -8,6 +8,8 @@ public interface MarcaService {
 
     List<MarcaDto.Response> findAll();
 
+    List<MarcaDto.Response> findAllIncludingInactive();
+
     MarcaDto.Response findById(Integer id);
 
     MarcaDto.Response create(MarcaDto.Request request);

@@ -5,12 +5,25 @@
 <body>
 <div th:replace="~{fragments/navbar :: navbar('roles')}"></div>
 <main class="page">
-    <h1>Roles</h1><div class="actions"><a class="btn" th:href="@{/roles/nuevo}">Nuevo rol</a></div>
+    <h1>Roles</h1>
+    <div class="actions">
+        <a class="btn" th:href="@{/roles/nuevo}">Nuevo rol</a>
+        <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/roles/habilitar}">Gestionar estados</a>
+        <a class="btn secondary" th:if="${gestionEstado}" th:href="@{/roles/listar}">Volver al listado</a>
+    </div>
     <table><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
     <tbody><tr th:each="rol : ${roles}">
         <td th:text="${rol.id}"></td><td th:text="${rol.nombre}"></td>
         <td th:text="${rol.descripcion}"></td><td th:text="${rol.estado ? 'Activo' : 'Inactivo'}"></td>
-        <td><a class="btn secondary" th:href="@{/roles/{id}(id=${rol.id})}">Ver</a></td>
+        <td>
+            <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/roles/{id}(id=${rol.id})}">Ver</a>
+            <form th:if="${gestionEstado}" th:action="@{/roles/{id}/estado(id=${rol.id})}" method="post">
+                <input type="hidden" name="activo" th:value="${!rol.estado}">
+                <input type="hidden" name="desdeHabilitar" value="true">
+                <button class="btn secondary" type="submit"
+                        th:text="${rol.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+            </form>
+        </td>
     </tr></tbody></table>
 </main>
 </body>

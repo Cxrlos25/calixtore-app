@@ -6,13 +6,25 @@
 <div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
 <main class="page">
     <h1>Líneas</h1>
-    <div class="actions"><a class="btn" th:href="@{/lineas/nuevo}">Nueva línea</a></div>
+    <div class="actions">
+        <a class="btn" th:href="@{/lineas/nuevo}">Nueva línea</a>
+        <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/lineas/habilitar}">Gestionar estados</a>
+        <a class="btn secondary" th:if="${gestionEstado}" th:href="@{/lineas/listar}">Volver al listado</a>
+    </div>
     <table><thead><tr><th>ID</th><th>Nombre</th><th>Marca</th><th>Estado</th><th>Acciones</th></tr></thead>
     <tbody><tr th:each="linea : ${lineas}">
         <td th:text="${linea.id}"></td><td th:text="${linea.nombre}"></td>
         <td th:text="${linea.marca}"></td>
         <td th:text="${linea.estado ? 'Activo' : 'Inactivo'}"></td>
-        <td><a class="btn secondary" th:href="@{/lineas/{id}(id=${linea.id})}">Ver</a></td>
+        <td>
+            <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/lineas/{id}(id=${linea.id})}">Ver</a>
+            <form th:if="${gestionEstado}" th:action="@{/lineas/{id}/estado(id=${linea.id})}" method="post">
+                <input type="hidden" name="activo" th:value="${!linea.estado}">
+                <input type="hidden" name="desdeHabilitar" value="true">
+                <button class="btn secondary" type="submit"
+                        th:text="${linea.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+            </form>
+        </td>
     </tr></tbody></table>
 </main>
 </body>

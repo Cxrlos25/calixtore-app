@@ -6,13 +6,25 @@
 <div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
 <main class="page">
     <h1>Formatos</h1>
-    <div class="actions"><a class="btn" th:href="@{/formatos/nuevo}">Nuevo formato</a></div>
+    <div class="actions">
+        <a class="btn" th:href="@{/formatos/nuevo}">Nuevo formato</a>
+        <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/formatos/habilitar}">Gestionar estados</a>
+        <a class="btn secondary" th:if="${gestionEstado}" th:href="@{/formatos/listar}">Volver al listado</a>
+    </div>
     <table><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
     <tbody><tr th:each="formato : ${formatos}">
         <td th:text="${formato.id}"></td><td th:text="${formato.nombre}"></td>
         <td th:text="${formato.descripcion}"></td>
         <td th:text="${formato.estado ? 'Activo' : 'Inactivo'}"></td>
-        <td><a class="btn secondary" th:href="@{/formatos/{id}(id=${formato.id})}">Ver</a></td>
+        <td>
+            <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/formatos/{id}(id=${formato.id})}">Ver</a>
+            <form th:if="${gestionEstado}" th:action="@{/formatos/{id}/estado(id=${formato.id})}" method="post">
+                <input type="hidden" name="activo" th:value="${!formato.estado}">
+                <input type="hidden" name="desdeHabilitar" value="true">
+                <button class="btn secondary" type="submit"
+                        th:text="${formato.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+            </form>
+        </td>
     </tr></tbody></table>
 </main>
 </body>

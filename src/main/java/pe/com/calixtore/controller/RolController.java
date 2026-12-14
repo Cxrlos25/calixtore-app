@@ -34,6 +34,14 @@ public class RolController {
         return "roles/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("roles", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "roles");
+        return "roles/listar";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("form", new RolForm());
@@ -87,13 +95,16 @@ public class RolController {
     @PostMapping("/{id}/estado")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/roles/" + id;
+        return desdeHabilitar
+            ? "redirect:/roles/habilitar"
+            : "redirect:/roles/" + id;
     }
 
     private RolDto.Request toRequest(RolForm form) {

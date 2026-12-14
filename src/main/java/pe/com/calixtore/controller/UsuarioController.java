@@ -37,6 +37,14 @@ public class UsuarioController {
         return "usuarios/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("usuarios", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "usuarios");
+        return "usuarios/listar";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("form", new UsuarioForm());
@@ -94,13 +102,16 @@ public class UsuarioController {
     @PostMapping("/{id}/estado")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/usuarios/" + id;
+        return desdeHabilitar
+            ? "redirect:/usuarios/habilitar"
+            : "redirect:/usuarios/" + id;
     }
 
     private void cargarRoles(Model model) {

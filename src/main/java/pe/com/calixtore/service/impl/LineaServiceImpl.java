@@ -41,6 +41,14 @@ public class LineaServiceImpl implements LineaService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<LineaDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(CatalogoMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public LineaDto.Response findById(Integer id) {
         return CatalogoMapper.toResponse(findEntity(id));
     }

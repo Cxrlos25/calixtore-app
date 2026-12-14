@@ -34,6 +34,14 @@ public class MarcaController {
         return "marcas/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("marcas", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "catalogos");
+        return "marcas/listar";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("form", new CatalogoMaestroForm());
@@ -87,13 +95,16 @@ public class MarcaController {
     @PostMapping("/{id}/estado")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/marcas/" + id;
+        return desdeHabilitar
+            ? "redirect:/marcas/habilitar"
+            : "redirect:/marcas/" + id;
     }
 
     private MarcaDto.Request toRequest(CatalogoMaestroForm form) {

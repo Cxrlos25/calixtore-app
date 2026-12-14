@@ -8,6 +8,8 @@ public interface FormatoService {
 
     List<FormatoDto.Response> findAll();
 
+    List<FormatoDto.Response> findAllIncludingInactive();
+
     FormatoDto.Response findById(Integer id);
 
     FormatoDto.Response create(FormatoDto.Request request);

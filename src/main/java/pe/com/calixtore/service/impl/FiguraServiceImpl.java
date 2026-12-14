@@ -42,6 +42,14 @@ public class FiguraServiceImpl implements FiguraService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<FiguraDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(CatalogoMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public FiguraDto.Response findById(Integer id) {
         return CatalogoMapper.toResponse(findEntity(id));
     }

@@ -31,6 +31,14 @@ public class RolServiceImpl implements RolService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<RolDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(UsuarioMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public RolDto.Response findById(Integer id) {
         return UsuarioMapper.toResponse(findEntity(id));
     }

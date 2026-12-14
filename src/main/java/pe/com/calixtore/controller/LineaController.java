@@ -39,6 +39,14 @@ public class LineaController {
         return "lineas/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("lineas", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "catalogos");
+        return "lineas/listar";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("form", new LineaForm());
@@ -96,13 +104,16 @@ public class LineaController {
     @PostMapping("/{id}/estado")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/lineas/" + id;
+        return desdeHabilitar
+            ? "redirect:/lineas/habilitar"
+            : "redirect:/lineas/" + id;
     }
 
     private void cargarMarcas(Model model) {

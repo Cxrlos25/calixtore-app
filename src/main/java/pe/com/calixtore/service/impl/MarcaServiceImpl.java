@@ -36,6 +36,14 @@ public class MarcaServiceImpl implements MarcaService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<MarcaDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(CatalogoMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public MarcaDto.Response findById(Integer id) {
         return CatalogoMapper.toResponse(findEntity(id));
     }

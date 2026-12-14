@@ -42,6 +42,14 @@ public class FiguraController {
         return "figuras/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("figuras", figuraService.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "catalogo");
+        return "figuras/listar";
+    }
+
     @GetMapping("/nuevo")
     @PreAuthorize("hasAnyRole('ADMIN','ALMACEN')")
     public String nuevo(Model model) {
@@ -105,13 +113,16 @@ public class FiguraController {
     @PreAuthorize("hasAnyRole('ADMIN','ALMACEN')")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             figuraService.enable(id);
         } else {
             figuraService.disable(id);
         }
-        return "redirect:/figuras/" + id;
+        return desdeHabilitar
+            ? "redirect:/figuras/habilitar"
+            : "redirect:/figuras/" + id;
     }
 
     private void cargarCombos(Model model) {

@@ -6,13 +6,25 @@
 <div th:replace="~{fragments/navbar :: navbar('catalogos')}"></div>
 <main class="page">
     <h1>Marcas</h1>
-    <div class="actions"><a class="btn" th:href="@{/marcas/nuevo}">Nueva marca</a></div>
+    <div class="actions">
+        <a class="btn" th:href="@{/marcas/nuevo}">Nueva marca</a>
+        <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/marcas/habilitar}">Gestionar estados</a>
+        <a class="btn secondary" th:if="${gestionEstado}" th:href="@{/marcas/listar}">Volver al listado</a>
+    </div>
     <table><thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
     <tbody><tr th:each="marca : ${marcas}">
         <td th:text="${marca.id}"></td><td th:text="${marca.nombre}"></td>
         <td th:text="${marca.descripcion}"></td>
         <td th:text="${marca.estado ? 'Activo' : 'Inactivo'}"></td>
-        <td><a class="btn secondary" th:href="@{/marcas/{id}(id=${marca.id})}">Ver</a></td>
+        <td>
+            <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/marcas/{id}(id=${marca.id})}">Ver</a>
+            <form th:if="${gestionEstado}" th:action="@{/marcas/{id}/estado(id=${marca.id})}" method="post">
+                <input type="hidden" name="activo" th:value="${!marca.estado}">
+                <input type="hidden" name="desdeHabilitar" value="true">
+                <button class="btn secondary" type="submit"
+                        th:text="${marca.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+            </form>
+        </td>
     </tr></tbody></table>
 </main>
 </body>

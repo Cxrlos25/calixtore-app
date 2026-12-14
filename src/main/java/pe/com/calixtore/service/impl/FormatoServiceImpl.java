@@ -36,6 +36,14 @@ public class FormatoServiceImpl implements FormatoService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<FormatoDto.Response> findAllIncludingInactive() {
+        return repository.findAll().stream()
+            .map(CatalogoMapper::toResponse)
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public FormatoDto.Response findById(Integer id) {
         return CatalogoMapper.toResponse(findEntity(id));
     }

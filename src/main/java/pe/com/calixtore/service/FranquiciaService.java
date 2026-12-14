@@ -8,6 +8,8 @@ public interface FranquiciaService {
 
     List<FranquiciaDto.Response> findAll();
 
+    List<FranquiciaDto.Response> findAllIncludingInactive();
+
     FranquiciaDto.Response findById(Integer id);
 
     FranquiciaDto.Response create(FranquiciaDto.Request request);

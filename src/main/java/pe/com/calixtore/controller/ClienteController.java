@@ -33,6 +33,14 @@ public class ClienteController {
         return "clientes/listar";
     }
 
+    @GetMapping("/habilitar")
+    public String gestionarEstados(Model model) {
+        model.addAttribute("clientes", service.findAllIncludingInactive());
+        model.addAttribute("gestionEstado", true);
+        model.addAttribute("activePage", "clientes");
+        return "clientes/listar";
+    }
+
     @GetMapping("/nuevo")
     @PreAuthorize("hasAnyRole('ADMIN','VENDEDOR')")
     public String nuevo(Model model) {
@@ -91,13 +99,16 @@ public class ClienteController {
     @PreAuthorize("hasAnyRole('ADMIN','VENDEDOR')")
     public String cambiarEstado(
         @PathVariable Integer id,
-        @RequestParam boolean activo) {
+        @RequestParam boolean activo,
+        @RequestParam(defaultValue = "false") boolean desdeHabilitar) {
         if (activo) {
             service.enable(id);
         } else {
             service.disable(id);
         }
-        return "redirect:/clientes/" + id;
+        return desdeHabilitar
+            ? "redirect:/clientes/habilitar"
+            : "redirect:/clientes/" + id;
     }
 
     private ClienteDto.Request toRequest(ClienteForm form) {

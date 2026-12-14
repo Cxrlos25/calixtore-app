@@ -5,13 +5,26 @@
 <body>
 <div th:replace="~{fragments/navbar :: navbar('clientes')}"></div>
 <main class="page">
-    <h1>Clientes</h1><div class="actions"><a class="btn" th:href="@{/clientes/nuevo}">Nuevo cliente</a></div>
+    <h1>Clientes</h1>
+    <div class="actions">
+        <a class="btn" th:href="@{/clientes/nuevo}">Nuevo cliente</a>
+        <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/clientes/habilitar}">Gestionar estados</a>
+        <a class="btn secondary" th:if="${gestionEstado}" th:href="@{/clientes}">Volver al listado</a>
+    </div>
     <table><thead><tr><th>ID</th><th>Nombres</th><th>Documento</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead>
     <tbody><tr th:each="cliente : ${clientes}">
         <td th:text="${cliente.id}"></td><td th:text="${cliente.nombres + ' ' + cliente.apellidos}"></td>
         <td th:text="${cliente.documentoIdentidad}"></td><td th:text="${cliente.correo}"></td>
         <td th:text="${cliente.estado ? 'Activo' : 'Inactivo'}"></td>
-        <td><a class="btn secondary" th:href="@{/clientes/{id}(id=${cliente.id})}">Ver</a></td>
+        <td>
+            <a class="btn secondary" th:unless="${gestionEstado}" th:href="@{/clientes/{id}(id=${cliente.id})}">Ver</a>
+            <form th:if="${gestionEstado}" th:action="@{/clientes/{id}/estado(id=${cliente.id})}" method="post">
+                <input type="hidden" name="activo" th:value="${!cliente.estado}">
+                <input type="hidden" name="desdeHabilitar" value="true">
+                <button class="btn secondary" type="submit"
+                        th:text="${cliente.estado ? 'Deshabilitar' : 'Habilitar'}"></button>
+            </form>
+        </td>
     </tr></tbody></table>
 </main>
 </body>
